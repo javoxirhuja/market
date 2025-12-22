@@ -2,7 +2,7 @@ package online_shop.market.entity.setting;
 
 import jakarta.persistence.*;
 import lombok.*;
-import online_shop.market.enumaration.Category;
+import online_shop.market.entity.category.Category;
 
 @Data
 @Entity
@@ -21,8 +21,8 @@ public class Product {
 
     private String imageURl;
 
-    @Column(name = "category" , nullable = false)
-    @Enumerated(EnumType.STRING)
+    @ManyToOne
+    @JoinColumn(name = "category_id")
     private Category category;
 
     @Column(name = "name" , nullable = false)
