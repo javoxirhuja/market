@@ -11,7 +11,7 @@ import online_shop.market.enumaration.Role;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserCreateResponse {
+public class UserCreateRequest {
 
     @NotBlank(message = "Ism va familiya kiriting")
     private String fio;
