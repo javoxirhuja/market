@@ -14,7 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CustomerServiceImpl implements CustomerService {
     @Override
-    public CustomerResponse newCustomer(CustomerCreateRequest request) {
+    public void newCustomer(CustomerCreateRequest request) {
         return null;
     }
 

@@ -2,7 +2,7 @@ package online_shop.market.entity.setting;
 
 import jakarta.persistence.*;
 import lombok.*;
-import online_shop.market.entity.user.User;
+import online_shop.market.entity.user.SystemUser;
 import online_shop.market.enumaration.OrderStatus;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -22,7 +22,7 @@ public class Order {
 
     @ManyToOne
     @JoinColumn(name = "user_id")
-    private User user;
+    private SystemUser systemUser;
 
     @Enumerated(EnumType.STRING)
     private OrderStatus status = OrderStatus.CREATED;

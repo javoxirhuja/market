@@ -7,7 +7,7 @@ import online_shop.market.dto.product.ProductUpdateRequest;
 import java.util.List;
 
 public interface ProductService {
-    ProductResponse createProduct(ProductCreateRequest request);
+    void createProduct(ProductCreateRequest request);
     void updateProduct(ProductUpdateRequest request);
     List<ProductResponse> getAllProducts();
     ProductResponse getProductById(Long id);

@@ -13,7 +13,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
     @Override
-    public ProductResponse createProduct(ProductCreateRequest request) {
+    public void createProduct(ProductCreateRequest request) {
         return null;
     }
 

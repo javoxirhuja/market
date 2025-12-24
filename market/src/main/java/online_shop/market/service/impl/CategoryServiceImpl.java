@@ -14,7 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
     @Override
-    public CategoryResponse newCategory(CategoryCreateRequest request) {
+    public void newCategory(CategoryCreateRequest request) {
         return null;
     }
 

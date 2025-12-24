@@ -7,7 +7,7 @@ import online_shop.market.dto.user.UserUpdateRequest;
 import java.util.List;
 
 public interface UserService {
-    UserResponse createUser(UserCreateRequest request);
+    void createUser(UserCreateRequest request);
     void updateUser(UserUpdateRequest request);
     List<UserResponse> getAllUsers();
     UserResponse getUSerById(Long id);

@@ -7,7 +7,7 @@ import online_shop.market.dto.category.CategoryUpdateRequest;
 import java.util.List;
 
 public interface CategoryService {
-    CategoryResponse newCategory(CategoryCreateRequest request);
+    void newCategory(CategoryCreateRequest request);
     void updateCategory(CategoryUpdateRequest request);
     CategoryResponse getCategoryById(Long id);
     List<CategoryResponse> geyAllCategories();
