@@ -7,7 +7,7 @@ import online_shop.market.dto.customer.CustomerUpdateRequest;
 import java.util.List;
 
 public interface CustomerService {
-    void newCustomer(CustomerCreateRequest request);
+    CustomerResponse newCustomer(CustomerCreateRequest request);
     void updateCustomer(CustomerUpdateRequest request);
     List<CustomerResponse> getAllCustomers();
     CustomerResponse getCustomerById(Long id);

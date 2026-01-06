@@ -8,15 +8,16 @@ import online_shop.market.entity.user.SystemUser;
 import online_shop.market.handler.CustomNotFoundException;
 import online_shop.market.helper.ValidString;
 import online_shop.market.repository.UserRepository;
-import online_shop.market.service.UserService;
+import online_shop.market.service.SystemUserService;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class UserServiceImpl implements UserService {
+public class SystemUserServiceImpl implements SystemUserService {
 
     private final UserRepository userRepository;
 
@@ -52,16 +53,56 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserResponse> getAllUsers() {
-        return List.of();
+        List<SystemUser> userResponseList = userRepository.findAll();
+        List<UserResponse> responses = new ArrayList<>();
+
+        for (SystemUser systemUser : userResponseList){
+            responses.add(matToResponse(systemUser));
+        }
+        return responses;
     }
 
     @Override
     public UserResponse getUSerById(Long id) {
-        return null;
+        Optional<SystemUser> optionalSystemUser = userRepository.findById(id);
+            if (optionalSystemUser.isEmpty()) {
+                throw new CustomNotFoundException("User not founded");
+            }
+
+            SystemUser systemUser = optionalSystemUser.get();
+            return this.getUSer(systemUser);
     }
 
     @Override
     public void deleteUserById(Long id) {
+        Optional<SystemUser> optionalSystemUser = userRepository.findById(id);
+        if (optionalSystemUser.isEmpty()){
+            throw new CustomNotFoundException("User not founded");
+        }
 
+        SystemUser systemUser = optionalSystemUser.get();
+        systemUser.setDeleted(true);
+
+        userRepository.save(systemUser);
     }
+
+      public UserResponse getUSer(SystemUser systemUser){
+        return UserResponse.builder()
+                .id(systemUser.getId())
+                .fio(systemUser.getFio())
+                .phone(systemUser.getPhone())
+                .username(systemUser.getUsername())
+                .role(systemUser.getRole())
+                .build();
+      }
+
+      private UserResponse matToResponse(SystemUser systemUser){
+        return UserResponse.builder()
+                .id(systemUser.getId())
+                .fio(systemUser.getFio())
+                .phone(systemUser.getPhone())
+                .username(systemUser.getUsername())
+                .role(systemUser.getRole())
+                .build();
+      }
 }

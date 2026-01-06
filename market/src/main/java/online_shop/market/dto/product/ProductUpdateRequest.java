@@ -13,6 +13,9 @@ import lombok.NoArgsConstructor;
 @Builder
 public class ProductUpdateRequest {
 
+    @NotNull(message = "mahsulotni tanlang")
+    private Long id;
+
     @NotNull(message = "mahsulotni kiriting (category id)")
     private Long category_id;
 
